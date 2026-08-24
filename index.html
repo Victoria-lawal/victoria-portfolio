@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victoria Lawal - AI Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #000;
+            background: #fff;
+        }
+
+        header {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+
+        nav {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #000;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #666;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .intro {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+            max-width: 700px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #000;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #333;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #000;
+            border: 1px solid #000;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .featured-project {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 4px;
+            border-left: 4px solid #000;
+        }
+
+        .featured-project h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .project-meta {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .project-description {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .project-links a {
+            color: #0066cc;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+
+        .projects-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .project-card {
+            border-left: 4px solid #000;
+            padding-left: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .project-card:last-child {
+            border-bottom: none;
+        }
+
+        .project-card h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tech-tag {
+            background: #f0f0f0;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 700px;
+        }
+
+        .skill-category h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .skill-category p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .contact-section {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 4px;
+        }
+
+        .contact-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-links a {
+            color: #0066cc;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .contact-links a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            border-top: 1px solid #e0e0e0;
+            padding: 30px 0;
+            margin-top: 60px;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Victoria Lawal</div>
+            <ul>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section id="hero">
+            <h1>Victoria Lawal</h1>
+            <p class="subtitle">AI Engineer</p>
+            <p class="intro">
+                Building full-stack AI systems for healthcare impact. I combine software engineering, 
+                machine learning, and biomedical domain expertise to create interpretable systems that 
+                solve real problems.
+            </p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="Victoria_CV_AI_Engineering.pdf" class="btn btn-secondary">Download CV</a>
+            </div>
+        </section>
+
+        <!-- Featured Project -->
+        <section id="featured">
+            <h2>Featured Project</h2>
+            <div class="featured-project">
+                <h3>AI Clinical Assistant</h3>
+                <p class="project-meta">Mar 2026 | Full-Stack Deployment</p>
+                <p class="project-description">
+                    Full-stack risk assessment system for patient triage. Built with Next.js, FastAPI, and ChromaDB. 
+                    The system uses retrieval-augmented generation (RAG) to retrieve similar medical cases and 
+                    rule-based reasoning to calculate risk scores. Deployed to production with 1.2s latency and 
+                    85% retrieval precision.
+                </p>
+                <div class="project-links">
+                    <a href="https://clinical-assistant-eight.vercel.app/" target="_blank">Live Demo →</a>
+                    <a href="https://github.com/Victoria-lawal/clinical_assistant" target="_blank">GitHub →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Projects -->
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>AI & Robotics Lab Projects</h3>
+                    <p class="project-meta">Mar 2025 – Sep 2025 | UNILAG</p>
+                    <p class="project-description">
+                        Contributed to applied AI and robotics projects. Python-based data preprocessing and model training. 
+                        Developed robotic systems including robotic car, robotic arm (LeRobot), and autonomous drones. 
+                        Integrated microcontrollers and sensors combining data collection with embedded intelligence.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">C++</span>
+                        <span class="tech-tag">Robotics</span>
+                        <span class="tech-tag">Data Science</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Smart Knee Brace for Gait Monitoring</h3>
+                    <p class="project-meta">Mar 2025 – Sep 2025</p>
+                    <p class="project-description">
+                        Designed and prototyped intelligent knee brace capturing IMU motion data. Developed ESP32 firmware 
+                        to stream MPU6050 sensor data to web dashboard. Built Flask backend to log motion data for AI model 
+                        training to detect gait irregularities and instability.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">ESP32</span>
+                        <span class="tech-tag">C++</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Bedspace Availability Resource System</h3>
+                    <p class="project-meta">Dec 2024 – Jan 2025</p>
+                    <p class="project-description">
+                        Built prototype for hospital bed management using sensors and microcontrollers. Designed load cell-based 
+                        occupancy detection using Arduino Nano. Modeled circuits in Tinkercad and Proteus to automate bed 
+                        availability tracking.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">C++</span>
+                        <span class="tech-tag">Arduino</span>
+                        <span class="tech-tag">IoT</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>About</h2>
+            <p class="intro">
+                I'm a biomedical engineer building technology for the healthcare space using AI engineering. I'm interested in 
+                building systems that solve real healthcare problems, particularly in African healthcare contexts. My approach 
+                prioritizes interpretability because the best technology is the kind that actually gets used.
+            </p>
+
+            <h3 style="font-size: 20px; margin-top: 40px; margin-bottom: 20px;">Skills</h3>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>AI & Machine Learning</h4>
+                    <p>RAG, Rule-Based Reasoning, Classification, Regression, Scikit-learn</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Frontend</h4>
+                    <p>Next.js, React, TypeScript, Tailwind CSS, HTML/CSS</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Backend</h4>
+                    <p>FastAPI, Python, Flask, ChromaDB, SQL</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Data Science</h4>
+                    <p>Pandas, NumPy, Matplotlib, Data Preprocessing</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Tools & Automation</h4>
+                    <p>n8n, Zapier, Active Pieces, Prompt Engineering</p>
+                </div>
+            </div>
+
+            <h3 style="font-size: 20px; margin-top: 40px; margin-bottom: 20px;">Certifications & Learning</h3>
+            <div style="max-width: 700px;">
+                <p style="font-size: 14px; color: #666; line-height: 1.8;">
+                    <strong>DataCamp:</strong> AI Engineer for Data Scientists • AI Engineer for Developers • 
+                    Data Scientist Associate (2022–2024) • Prompt Engineering<br><br>
+                    <strong>Other:</strong> CS50's Python Course
+                </p>
+            </div>
+
+
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Get in Touch</h2>
+            <div class="contact-section">
+                <h3>Let's connect</h3>
+                <div class="contact-links">
+                    <a href="mailto:victorialawal540@gmail.com">Email: victorialawal540@gmail.com</a>
+                    <a href="https://linkedin.com/in/victoria-lawal" target="_blank">LinkedIn: linkedin.com/in/victoria-lawal</a>
+                    <a href="https://github.com/Victoria-lawal" target="_blank">GitHub: github.com/Victoria-lawal</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Victoria Lawal. All rights reserved.</p>
+    </footer>
+</body>
+</html>
